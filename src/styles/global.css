@@ -79,6 +79,46 @@ main {
   width: 100%;
 }
 
+/* ===== Sticky things on the page gradient ==========================
+   Anything that sticks to the top of the viewport needs an opaque background,
+   or the content scrolling under it shows through. A flat colour only matches
+   the gradient at one height, though: on the light theme it read as a pale
+   band everywhere else (owner spotted it on /streamy 2026-12-15). So an
+   element marked `data-on-gradient` is painted the gradient's own colour at
+   its current position — `--depth`, 0 at the top of the document to 1 at the
+   bottom, set by the script in Base.astro. Without JavaScript it stays 0,
+   the old flat --bg-top. Dark mode has top = bottom, so there it is a no-op.
+   sRGB because that is how a gradient between two hex colours interpolates. */
+[data-on-gradient] {
+  background: color-mix(in srgb, var(--bg-top), var(--bg-bottom) calc(var(--depth, 0) * 100%));
+}
+
+/* How much of the top of the viewport the sticky header covers, so the month
+   headings on /streamy stick below it and in-page jumps do not land under it.
+   The script in Base.astro replaces these with the measured height; they are
+   only the no-JavaScript fallback. Each sits just *under* the real height
+   measured at default font size (126px, 95px, 64px as the nav goes from two
+   rows to one to sharing the logo's row): under tucks the month heading a
+   few pixels beneath the header, over would leave a gap for tiles to show. */
+:root {
+  --header-h: 5.9rem;
+}
+/* The nav's last link drops to a second row between 384 and 387px — so a
+   375px phone gets the tall header and a 390px iPhone does not. */
+@media (max-width: 24rem) {
+  :root {
+    --header-h: 7.8rem;
+  }
+}
+@media (min-width: 46rem) {
+  :root {
+    --header-h: 3.95rem;
+  }
+}
+html {
+  scroll-padding-top: var(--header-h);
+}
+
 h1,
 h2,
 h3 {

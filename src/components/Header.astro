@@ -1,15 +1,18 @@
 ---
 ---
-<header>
+<header data-on-gradient>
   <div class="container inner">
     <a class="logo" href="/">KEODACZ</a>
-    <div class="right">
-      <nav>
-        <a href="/kalendar/">Kalendář</a>
-        <a href="/vybaveni/">Vybavení</a>
-      </nav>
-      <button id="theme-toggle" type="button" title="Vzhled: automaticky">🌓</button>
-    </div>
+    {/* Three siblings rather than a nested wrapper, so the nav can take a row
+        of its own on a phone while the logo and the toggle share the first. */}
+    <nav>
+      <a href="/kalendar/">Kalendář</a>
+      <a href="/streamy/">Streamy</a>
+      <a href="/videa/">Videa</a>
+      <a href="/klipy/">Klipy</a>
+      <a href="/vybaveni/">Vybavení</a>
+    </nav>
+    <button id="theme-toggle" type="button" title="Vzhled: automaticky">🌓</button>
   </div>
 </header>
 
@@ -17,10 +20,26 @@
   header {
     border-bottom: 1px solid var(--card-edge);
   }
+  /* Sticky at every width (owner's call 2026-12-15). Tried wide screens only
+     first, because on a phone the nav wraps under the logo — 95px, or 126px
+     below ~400px where it takes two rows — and together with a month heading
+     on /streamy that holds a fair share of the screen for good. He saw it and
+     wanted it on the phone too. Its background is the page gradient at its
+     position (`data-on-gradient`, global.css). Above the month headings
+     (z-index 2) and the calendar's add-to-calendar menu (5). */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  /* Five links plus the logo and the toggle do not fit a phone on one line.
+     They wrap rather than hiding behind a hamburger — no JavaScript, nothing
+     to open, every destination visible. */
   .inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    gap: 0.4rem 1.2rem;
     padding-block: 0.8rem;
   }
   .logo {
@@ -31,14 +50,30 @@
     text-decoration: none;
     color: var(--text);
   }
-  .right {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-  }
+  /* Takes all the room between the logo and the toggle and spreads the links
+     evenly across it (owner's call 2026-09-10), rather than the margin-left:
+     auto that used to bunch them against the right-hand edge. `space-evenly`
+     over `space-between` so the outer links keep a gap from the logo and the
+     toggle instead of butting up against them. */
   nav {
     display: flex;
-    gap: 1.2rem;
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 0.4rem 1rem;
+  }
+
+  /* Narrow: the nav gets its own row and the toggle stays up beside the logo.
+     Letting all three wrap freely put the toggle alone on a third line and
+     made the header 159px tall before any content. */
+  @media (max-width: 46rem) {
+    nav {
+      order: 3;
+      flex-basis: 100%;
+    }
+    #theme-toggle {
+      margin-left: auto;
+    }
   }
   nav a {
     font-weight: 600;

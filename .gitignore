@@ -6,6 +6,11 @@ dist/
 # owner's local brand/reference assets — never commit
 Twitch and Youtube assets/
 
+# local API credentials for running the fetch scripts by hand — never commit.
+# The names and the second-Twitch-app warning live in CLAUDE.md.
+.env
+.env.*
+
 # OS noise
 Thumbs.db
 .DS_Store

@@ -1,12 +1,20 @@
 ---
-/** Small homepage version of the calendar. The full one lives on /kalendar. */
-import { getUpcomingDays, type ScheduleDay } from '../lib/schedule';
+/**
+ * Small homepage version of the calendar. The full one lives on /kalendar.
+ *
+ * Which day is "today" is decided in the browser, not baked in — see the
+ * script at the bottom.
+ */
+import { getUpcomingDays, timezone, type ScheduleDay } from '../lib/schedule';
 
 interface Props {
   limit?: number;
 }
 const { limit = 5 } = Astro.props;
-const days = getUpcomingDays(14).slice(0, limit);
+
+// Render more rows than are shown, so a build that is a day or two stale still
+// has `limit` future days left once the browser hides the past ones.
+const days = getUpcomingDays().slice(0, limit + 5);
 
 interface Part {
   text: string;
@@ -30,23 +38,37 @@ function detailParts(day: ScheduleDay): Part[] {
   return parts;
 }
 ---
-<section class="card">
+<section class="card" data-schedule data-timezone={timezone} data-limit={limit}>
   <h2>Příští streamy</h2>
 
   {days.length === 0 ? (
     <p class="muted">Zatím tu nic nesvítí — rozvrh se doplní.</p>
   ) : (
     <ul>
-      {days.map((day) => (
-        <li class:list={['day', { off: !day.streaming, today: day.isToday }]}>
+      {days.map((day, index) => (
+        <li
+          class:list={['day', { off: !day.streaming, today: day.isToday }]}
+          data-date={day.date}
+          data-weekday={day.weekday}
+          hidden={index >= limit}
+        >
           <span class="when">
             <span class="weekday">{day.isToday ? 'Dnes' : day.weekday}</span>
             <span class="date muted">{day.dayMonth}</span>
           </span>
+          {/* The spaces around the separator are load-bearing, not formatting:
+              they are the only places a long detail is allowed to break, so
+              without them "18:30·Otestujeme" would be one unbreakable word. */}
           <span class="what">
             {detailParts(day).map((part, index) => (
               <>
-                {index > 0 && <span class="sep muted" aria-hidden="true">·</span>}
+                {index > 0 && (
+                  <>
+                    {' '}
+                    <span class="sep muted" aria-hidden="true">·</span>
+                    {' '}
+                  </>
+                )}
                 <span class:list={[part.kind]}>{part.text}</span>
               </>
             ))}
@@ -72,6 +94,13 @@ function detailParts(day: ScheduleDay): Part[] {
     padding-block: 0.5rem;
     border-bottom: 1px solid var(--card-edge);
   }
+  /* `display: flex` above beats the `hidden` attribute's UA rule, so hidden
+     rows stayed visible while `row.hidden` reported true — a screenshot caught
+     it, a property read did not. Class+attribute outranks the class alone, so
+     no !important is needed. */
+  .day[hidden] {
+    display: none;
+  }
   .day:last-child {
     border-bottom: 0;
   }
@@ -87,11 +116,28 @@ function detailParts(day: ScheduleDay): Part[] {
   .today .weekday {
     color: var(--accent);
   }
+  /* Two things make a long row wrap inside its column instead of below it,
+     and both had to change together (owner's call 2026-09-17).
+
+     `flex: 1 1 14rem` decides the *row*. Flexbox breaks lines on an item's
+     flex basis, not on how wide its text would like to be, so with the
+     default `auto` basis a long note measured its full max-content width,
+     failed to fit beside `.when`, and took the whole detail onto a line of
+     its own starting back at the left edge. A fixed basis keeps it on the
+     first line whatever it contains.
+
+     The number doubles as the mobile breakpoint, which is why there is no
+     media query: 9.5rem + the 0.8rem gap + 14rem is 24.3rem, so any card
+     narrower than that — a phone — still stacks the detail full width, where
+     a 14rem column would be too cramped to be worth aligning.
+
+     Not being a flex container decides what happens *inside* it. As one, each
+     part was an atomic item, so text could not flow from the note into the
+     line the time was on: the first line held "od 18:30 ·" alone and every
+     part started a line of its own. Plain inline flow fills each line and
+     only moves what is left over — which is what was actually asked for. */
   .what {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    align-items: baseline;
+    flex: 1 1 14rem;
   }
   .off .when,
   .off .what {
@@ -113,3 +159,44 @@ function detailParts(day: ScheduleDay): Part[] {
     color: var(--muted);
   }
 </style>
+
+<script>
+  /**
+   * Decides "today" here rather than trusting the build.
+   *
+   * A build bakes one fixed idea of today and then goes stale. GitHub's cron
+   * runs one to four hours late in practice — measured across ten nights — so
+   * the rebuild meant to land at 00:20 Prague actually lands around 02:00,
+   * and until then the card calls yesterday "Dnes". That is the worst possible
+   * window: the stream ends around 23:00 and that is when people look.
+   *
+   * Without JavaScript the build's own labels stand, which is today's
+   * behaviour — correct at build time, stale afterwards. So this is an
+   * enhancement, never a requirement.
+   */
+  import { dayLabel, todayIn } from '../lib/schedule-core';
+
+  for (const card of document.querySelectorAll<HTMLElement>('[data-schedule]')) {
+    const today = todayIn(card.dataset.timezone || 'Europe/Prague');
+    const limit = Number(card.dataset.limit) || 5;
+    let shown = 0;
+
+    for (const row of card.querySelectorAll<HTMLElement>('.day[data-date]')) {
+      const date = row.dataset.date ?? '';
+
+      // A day that has already been and gone, and the overflow rendered only
+      // as slack for exactly this case.
+      if (date < today || shown >= limit) {
+        row.hidden = true;
+        continue;
+      }
+
+      row.hidden = false;
+      shown += 1;
+      row.classList.toggle('today', date === today);
+
+      const label = row.querySelector<HTMLElement>('.weekday');
+      if (label) label.textContent = dayLabel(date, today, row.dataset.weekday ?? '');
+    }
+  }
+</script>

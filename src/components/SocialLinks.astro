@@ -127,6 +127,15 @@ if (missing.length > 0) {
     border-radius: 6px;
     color: var(--muted);
   }
+  /* Nine icons at 2.5rem need 373px; a 390px phone has 358 inside the
+     container, so the ninth (Kick made it nine, 2026-12-15) wrapped onto a
+     row of its own. 2.25rem wide fits all nine from 375px up; the height
+     stays 2.5rem, so the tap target only narrows. */
+  @media (max-width: 30rem) {
+    .icons a {
+      min-width: 2.25rem;
+    }
+  }
   .icons a:hover {
     color: var(--accent);
     background: var(--card);
