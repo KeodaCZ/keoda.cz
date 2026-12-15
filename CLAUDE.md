@@ -837,7 +837,10 @@ Twitch `/keodacz`, YouTube `@KeodaCZ`, Instagram `/keodacz`, TikTok
 `@keodacz`, Facebook `/KeodaCZPage` (one C — an earlier note here said two),
 Discord invite `qYSsFMCAQv` (server "Keodova výprava"), Steam
 `/id/KeodaCZ`, Rankone `rankone.global/keodacz` (client-rendered app with no
-embed API, so link only, no iframe).
+embed API, so link only, no iframe). Kick `kick.com/keodacz` added
+2026-12-15, placed right after Twitch as the other live platform; verified
+against Kick's channel API, which returns the channel for `keodacz` and a 404
+for a name that does not exist — unlike decapi, a real check.
 
 Icons come from the `simple-icons` devDependency, inlined as SVG paths at
 build time — no icon font, no runtime request. Rankone is not in that set, so

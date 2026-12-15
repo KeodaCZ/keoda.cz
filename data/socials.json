@@ -6,6 +6,11 @@
       "icon": "twitch"
     },
     {
+      "name": "Kick",
+      "url": "https://kick.com/keodacz",
+      "icon": "kick"
+    },
+    {
       "name": "YouTube",
       "url": "https://youtube.com/@KeodaCZ",
       "icon": "youtube"
