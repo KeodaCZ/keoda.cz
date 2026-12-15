@@ -535,6 +535,19 @@ a third wrapped onto a line of its own. The section sizes itself with a
 **container query** on its own width, not the viewport, so it works in a narrow
 column or full width without knowing which it got.
 
+**Shorts have a row of their own beneath it** (owner's call 2026-12-15): he
+started making Shorts that are not cut from a stream, so they are content in
+their own right. Exactly one row at every width — three, four from 30rem, six
+from 46rem — with the rest hidden, never wrapped, for the same reason as the
+two clips. It takes the card from 485px to 919px at 1280.
+
+The swap was tried the same day and **rejected by the owner**: three Shorts
+beside the recording (a 3-of-6 column split keeps that row level, 312px
+against 308px) and four clips in a row underneath, 754px. Shorter, but he
+preferred the clips small beside the recording and the Shorts as their own
+strip. Don't re-propose it on height alone. The card props live in
+`shortCard()` in `content.ts`, shared with `/videa`.
+
 **Markup order on the homepage is the phone's reading order** — schedule,
 newest, gear — and the desktop layout puts gear back beside the schedule with
 explicit `grid-row`/`grid-column` rather than relying on source order. Gear is

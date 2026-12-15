@@ -19,8 +19,8 @@ import Base from '../layouts/Base.astro';
 import MediaCard from '../components/MediaCard.astro';
 import ArchiveFilter from '../components/ArchiveFilter.astro';
 import type { MediaItem, Short } from '../lib/content';
-import { shorts, videos, youtubeThumb } from '../lib/content';
-import { youtubeShortUrl, youtubeUrl } from '../lib/content-core';
+import { shortCard, shorts, videos, youtubeThumb } from '../lib/content';
+import { youtubeUrl } from '../lib/content-core';
 
 const videoProps = (video: MediaItem) =>
   ({
@@ -32,22 +32,9 @@ const videoProps = (video: MediaItem) =>
     kind: 'videa',
   }) as const;
 
-/* `short.portrait` is resolved by the fetch script, because deriving the URL
-   here is what broke: oardefault.jpg is missing for 27 of 83 Shorts and
-   answers 404 with a valid grey placeholder, so the page showed grey boxes and
-   nothing errored. Two Shorts have no vertical thumbnail at all and fall back
-   to the landscape one, shown whole rather than cropped to a slice. */
-const shortProps = (short: Short) =>
-  ({
-    href: youtubeShortUrl(short.id),
-    title: short.title,
-    thumb: short.portrait || short.thumb,
-    date: short.date,
-    duration: short.duration,
-    portrait: true,
-    fit: short.portrait ? ('cover' as const) : ('contain' as const),
-    kind: 'shorts',
-  }) as const;
+/* The card itself is `shortCard` in content.ts, shared with the homepage —
+   including why `portrait` comes from the fetch script and not from the id. */
+const shortProps = (short: Short) => ({ ...shortCard(short), kind: 'shorts' }) as const;
 
 const dates = [...videos, ...shorts].map((item) => item.date.slice(0, 10)).sort();
 const oldest = dates[0] ?? '';

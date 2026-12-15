@@ -9,7 +9,7 @@
 import youtube from '../../data/youtube.json';
 import hiddenData from '../../data/hidden.json';
 import featuredData from '../../data/featured.json';
-import { cleanTitle, curate, type MediaItem } from './content-core';
+import { cleanTitle, curate, youtubeShortUrl, type MediaItem } from './content-core';
 
 export type { MediaItem };
 
@@ -151,4 +151,26 @@ export const clips: Clip[] = prepare(allClips);
 export function youtubeThumb(item: MediaItem, size: 'card' | 'hero' = 'card'): string {
   if (size === 'hero') return item.thumb || `https://i.ytimg.com/vi/${item.id}/maxresdefault.jpg`;
   return `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
+}
+
+/**
+ * MediaCard props for a Short, shared by /videa and the homepage's "Co si
+ * pustit" so the two cannot drift.
+ *
+ * `portrait` is resolved by the fetch script, because deriving the URL from the
+ * id is what broke: oardefault.jpg is missing for a third of the Shorts and
+ * answers 404 with a valid grey placeholder, so the page showed grey boxes and
+ * nothing errored. The few Shorts with no vertical thumbnail at all fall back
+ * to the landscape one, shown whole rather than cropped to a random slice.
+ */
+export function shortCard(short: Short) {
+  return {
+    href: youtubeShortUrl(short.id),
+    title: short.title,
+    thumb: short.portrait || short.thumb,
+    date: short.date,
+    duration: short.duration,
+    portrait: true,
+    fit: short.portrait ? ('cover' as const) : ('contain' as const),
+  };
 }
