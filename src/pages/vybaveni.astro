@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import GearGrid from '../components/GearGrid.astro';
 import gear from '../../data/gear.json';
 ---
 <Base
@@ -9,21 +10,7 @@ import gear from '../../data/gear.json';
   <div class="container">
     <h1>Vybavení</h1>
     <p class="muted intro">Na čem streamuju a co k tomu používám.</p>
-
-    <div class='grid'>
-    {gear.categories.map((category) => (
-      <section class="card">
-        <h2>{category.name}</h2>
-        <ul>
-          {category.items.map((item) => (
-            <li>
-              {item.label ? <><strong>{item.label}:</strong> {item.name}</> : item.name}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-    </div>
+    <GearGrid categories={gear.categories} />
   </div>
 </Base>
 
@@ -33,25 +20,5 @@ import gear from '../../data/gear.json';
   }
   .intro {
     margin-bottom: 1.6rem;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-  .grid .card {
-    margin-bottom: 0;
-  }
-  @media (min-width: 800px) {
-    .grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  ul {
-    margin: 0;
-    padding-left: 1.2rem;
-  }
-  li {
-    margin-bottom: 0.3rem;
   }
 </style>

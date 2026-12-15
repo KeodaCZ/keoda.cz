@@ -595,33 +595,31 @@ other.
 Correction to an earlier note in this file: **nutty's Notion page was the
 reference for the gear page, not for guides.** What the owner liked was that it
 lists everything he uses — microphones, Elgato, OBS plugins — which is
-`/vybaveni`'s job. Ours is thinner than that reference: software is listed by
-name with no line on what each thing does, and OBS plugins are not a group at
-all. Enriching it that way is the closer match to what was actually asked for.
+`/vybaveni`'s job.
 
-> **Parked 2026-09-07, waiting on the owner — branch `gear-software-notes`.**
->
-> That branch already adds an optional `note` per gear item (rendered under the
-> name), splits Aitum Multistream and Vertical out into a **Pluginy do OBS**
-> group — they are plugins, not standalone programs — and drafts a one-line
-> description for each of the five software entries.
->
-> It is **not on `main` on purpose**: those five lines were written from general
-> knowledge of the software, not from how the owner actually uses it, so they
-> need his read-through first. Merge once he has confirmed them.
->
-> **Both blockers are the same blocker: he must be at the personal PC.** The
-> OBS plugin list and anything else missing from the gear page (Elgato devices,
-> a Stream Deck, mic arm, mixer, monitors) can only be read off that machine,
-> and the first guide — **multistreaming via Aitum**, Twitch and YouTube at
-> once, his most distinctive setup and the reason YouTube is the canonical
-> stream archive — has to be written with OBS open in front of him.
->
-> So do **not** raise either of these while he is on the work PC, and don't try
-> to unblock them by building a page shell to react to: the missing thing is
-> the machine, not motivation or a starting point. Ask when he mentions being
-> at home. (See Two-machine workflow — he works from a work PC and a personal
-> PC, never simultaneously.)
+**Done 2026-12-15, at the personal PC:** every gear item can carry a one-line
+`note`, software has one each (confirmed by the owner), and the OBS plugins
+live on **their own page, `/vybaveni/obs-pluginy`** (owner's call) — sixteen of
+them turned `/vybaveni` into a list for streamers rather than a page for
+viewers. It is **not in the header nav**; the Software card on `/vybaveni`
+links to it (`more` on a category), and it links back. Both pages render
+through `GearGrid.astro`; the plugins are in `data/obs-plugins.json`.
+
+The list was read off his OBS install (`C:\Program Files\stream\obs-studio`,
+portable mode — third-party plugins in `obs-plugins/64bit` and `plugins/`,
+two more in `C:\ProgramData\obs-studio\plugins`) and **kept only what he
+uses**. Left out on purpose: Shader Filter, Gradient Source, Source Copy,
+Application Audio Capture, JR Dockie, Detect, and the ROI encoder plugin
+(broken since an OBS update, never set up). Facts worth not getting wrong:
+Stream Deck is the **free mobile app**, not hardware; Wave Link 3.0 needs
+**no Elgato hardware**; Aitum Vertical streams vertically to **YouTube
+Shorts**.
+
+**Still open, needs the personal PC:** the first guide — **multistreaming via
+Aitum**, Twitch and YouTube at once, his most distinctive setup and the reason
+YouTube is the canonical stream archive — has to be written with OBS open in
+front of him. Don't raise it while he is on the work PC (no OBS there); ask
+when he mentions being at home.
 
 **`robots.txt` and `sitemap.xml`** — both endpoints (`src/pages/robots.txt.ts`,
 `sitemap.xml.ts`), not files in `public/`, so the site URL comes from
@@ -963,8 +961,7 @@ The generated assets are committed instead.
   goes stale.
 
   **Next up, roughly in this order:**
-  1. Parked, needs the personal PC: branch `gear-software-notes` and the first
-     guide (see Pages).
+  1. Parked, needs the personal PC: the first guide (see Pages).
   2. The open questions at the end of this file — the "last VOD next to the
      calendar" one is no longer blocked, since the data now exists.
   3. **This file is still ~4× its ~200-line target.** The data-fetching move on

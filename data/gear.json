@@ -96,25 +96,24 @@
       "items": [
         {
           "label": null,
-          "name": "OBS Studio"
+          "name": "OBS Studio",
+          "note": "Samotné vysílání a nahrávání. Všechno ostatní se do něj zapojuje."
         },
         {
           "label": null,
-          "name": "Aitum Multistream"
+          "name": "Streamer.bot",
+          "note": "Automatizace — reakce na chat, alerty, odměny za body."
         },
         {
           "label": null,
-          "name": "Aitum Vertical"
-        },
-        {
-          "label": null,
-          "name": "Streamer.bot"
-        },
-        {
-          "label": null,
-          "name": "Elgato Wave Link"
+          "name": "Elgato Wave Link",
+          "note": "Mixuje zvuk po kanálech, takže hra, chat a mikrofon jdou nastavit zvlášť."
         }
-      ]
+      ],
+      "more": {
+        "href": "/vybaveni/obs-pluginy/",
+        "label": "Pluginy do OBS →"
+      }
     }
   ]
 }
