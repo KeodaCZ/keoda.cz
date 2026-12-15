@@ -1,0 +1,114 @@
+{
+  "categories": [
+    {
+      "name": "Vysílání a nahrávání",
+      "items": [
+        {
+          "label": null,
+          "name": "Aitum Multistream",
+          "note": "Pošle jeden stream na Twitch, YouTube a další zároveň."
+        },
+        {
+          "label": null,
+          "name": "Aitum Vertical",
+          "note": "Vertikální stream na YouTube Shorts souběžně s hlavním streamem."
+        },
+        {
+          "label": null,
+          "name": "Source Record",
+          "note": "Nahrává jednotlivé zdroje zvlášť, aby se z nich líp stříhaly klipy a videa."
+        }
+      ]
+    },
+    {
+      "name": "Scény a přechody",
+      "items": [
+        {
+          "label": null,
+          "name": "Move",
+          "note": "Plynulé animované přechody, při kterých se zdroje přesouvají mezi scénami."
+        },
+        {
+          "label": null,
+          "name": "Transition Table",
+          "note": "Vlastní přechod pro každou dvojici scén."
+        },
+        {
+          "label": null,
+          "name": "Downstream Keyer",
+          "note": "Vrstva, která zůstává nad všemi scénami, třeba logo nebo upozornění."
+        },
+        {
+          "label": null,
+          "name": "Source Clone",
+          "note": "Jeden zdroj ve více scénách bez toho, aby se musel duplikovat."
+        },
+        {
+          "label": null,
+          "name": "Quick Access Utility",
+          "note": "Rozdělí scény do vlastních docků, třeba jen na ty, které používám živě."
+        }
+      ]
+    },
+    {
+      "name": "Efekty",
+      "items": [
+        {
+          "label": null,
+          "name": "Composite Blur",
+          "note": "Rozmazání pozadí nebo části obrazu."
+        },
+        {
+          "label": null,
+          "name": "Advanced Masks",
+          "note": "Masky pro tvarování a ořezávání zdrojů."
+        },
+        {
+          "label": null,
+          "name": "Stroke Glow Shadow",
+          "note": "Obrys, záře a stín kolem zdrojů."
+        },
+        {
+          "label": null,
+          "name": "3D Effect",
+          "note": "Natočení zdroje v prostoru."
+        }
+      ]
+    },
+    {
+      "name": "Ovládání a nástroje",
+      "items": [
+        {
+          "label": null,
+          "name": "Stream Deck",
+          "note": "Ovládání OBS tlačítky z aplikace Stream Deck v mobilu."
+        },
+        {
+          "label": null,
+          "name": "StreamUP",
+          "note": "Správa pluginů a upozornění na jejich aktualizace."
+        },
+        {
+          "label": null,
+          "name": "Source Profiler",
+          "note": "Ukáže, které zdroje a efekty berou nejvíc výkonu."
+        },
+        {
+          "label": null,
+          "name": "Draw",
+          "note": "Kreslení přímo do obrazu."
+        },
+        {
+          "label": null,
+          "name": "DroidCam",
+          "note": "Mobil jako druhá kamera, na vaření nebo pohled na stůl při stavění Lega."
+        },
+        {
+          "label": null,
+          "name": "Ghostscript",
+          "note": "PDF přímo ve scéně, třeba návod k Legu."
+        }
+      ]
+    }
+  ]
+}

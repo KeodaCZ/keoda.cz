@@ -1,0 +1,80 @@
+---
+/**
+ * The card grid shared by /vybaveni and /vybaveni/obs-pluginy: one card per
+ * category, a list of items, an optional one-line note under each, and an
+ * optional link at the foot of a card.
+ */
+interface Item {
+  label: string | null;
+  name: string;
+  note?: string;
+}
+
+interface Category {
+  name: string;
+  items: Item[];
+  /** A link at the foot of the card — e.g. Software → the OBS plugins page. */
+  more?: { href: string; label: string };
+}
+
+interface Props {
+  categories: Category[];
+}
+
+const { categories } = Astro.props;
+---
+<div class="grid">
+  {categories.map((category) => (
+    <section class="card">
+      <h2>{category.name}</h2>
+      <ul>
+        {category.items.map((item) => (
+          <li>
+            {item.label ? <><strong>{item.label}:</strong> {item.name}</> : item.name}
+            {/* Optional, and only where it earns its place: a line saying
+                what a thing is for. Hardware mostly explains itself from
+                its label; software does not. */}
+            {item.note && <span class="note muted">{item.note}</span>}
+          </li>
+        ))}
+      </ul>
+      {category.more && <p class="more"><a href={category.more.href}>{category.more.label}</a></p>}
+    </section>
+  ))}
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .grid .card {
+    margin-bottom: 0;
+  }
+  @media (min-width: 800px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  li {
+    margin-bottom: 0.3rem;
+  }
+  /* Its own line rather than trailing the name: at two columns the names are
+     already close to wrapping, and a note tacked on made them ragged. */
+  .note {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  li:has(.note) {
+    margin-bottom: 0.7rem;
+  }
+  .more {
+    margin: 0.8rem 0 0;
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+/**
+ * The OBS plugins, on a page of their own (owner's call 2026-12-15): sixteen
+ * of them made /vybaveni a list for other streamers rather than a page for
+ * viewers. Deliberately not in the header nav — it is reached from the
+ * Software card on /vybaveni, and is the natural target for the guides.
+ */
+import Base from '../../layouts/Base.astro';
+import GearGrid from '../../components/GearGrid.astro';
+import plugins from '../../../data/obs-plugins.json';
+---
+<Base
+  title="Pluginy do OBS"
+  description="Pluginy, které KeodaCZ používá v OBS — multistreaming, vertikální stream, přechody, efekty a nástroje."
+>
+  <div class="container">
+    <p class="back"><a href="/vybaveni/">← Vybavení</a></p>
+    <h1>Pluginy do OBS</h1>
+    <p class="muted intro">Co mám v OBS navíc a k čemu to používám.</p>
+    <GearGrid categories={plugins.categories} />
+  </div>
+</Base>
+
+<style>
+  .back {
+    margin: 2rem 0 0.4rem;
+    font-size: 0.9rem;
+  }
+  h1 {
+    margin-top: 0;
+  }
+  .intro {
+    margin-bottom: 1.6rem;
+  }
+</style>
