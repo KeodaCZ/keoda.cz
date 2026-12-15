@@ -205,6 +205,21 @@ needs the ranking rather than the number.
   3am at weekends, and asked for nothing before 04:00 Prague. 03:00 UTC is
   05:00 Prague in summer and 04:00 in winter, so even the nominal time clears
   it, and the delay below only ever pushes it later.
+  **Since 2026-12-15 the real trigger is external**: cron-job.org (the
+  owner's account) POSTs to
+  `repos/KeodaCZ/keoda.cz/actions/workflows/content.yml/dispatches` with body
+  `{"ref":"main"}` every day at 04:00 Europe/Prague. Its token is a
+  fine-grained PAT scoped to this repo with **Actions: Read and write only** —
+  it can start, cancel or disable workflows, but cannot touch code, data or
+  secrets, and the workflow takes no inputs, so it cannot run anything new.
+  The GitHub `schedule` stays as the fallback for when that token expires.
+  First dispatched run 2026-12-15: committed new content and the deploy
+  followed via `workflow_run`, as intended.
+
+  If content stops arriving each morning, check in this order: cron-job.org's
+  job history (401 = token expired or mistyped, 403 = missing Actions
+  permission, 404 = wrong URL), then the Actions tab for `workflow_dispatch`
+  runs.
 - **Reconciliation** (`reconcile.yml`): weekly, Monday 04:15 UTC.
 - **Deploy** (`deploy.yml`): on push, plus `20 22` and `20 23` UTC so "Dnes"
   rolls over in weeks with no commits, plus `workflow_run` on the two content
@@ -212,9 +227,13 @@ needs the ranking rather than the number.
 
 Actions cron caveats:
 
-- 5-minute minimum interval. **Delays measured on this repo are one to four
-  hours**, not the 5–30 minutes usually quoted — ten consecutive nights of the
-  deploy cron fired 1h35m to 2h06m late, and content runs up to 4h30m late.
+- 5-minute minimum interval. **Delays measured on this repo started at one to
+  four hours**, not the 5–30 minutes usually quoted — ten consecutive nights of
+  the deploy cron fired 1h35m to 2h06m late, and content runs up to 4h30m late.
+  **They grew steadily after that**, across every workflow here: content went
+  from ~5h late in September to 7–8h in November and 10–16h in December,
+  reconcile from ~5h to ~16h, the deploy cron from ~1h to ~11h. Hence the
+  external trigger above.
   Never schedule anything here that needs to happen at a particular time; if
   correctness depends on the clock, resolve it in the browser instead (as the
   calendar and the schedule banner do).

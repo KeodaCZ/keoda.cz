@@ -7,6 +7,18 @@ name: Fetch content
 # clip onto the site without waiting up to six hours.
 
 on:
+  # THE REAL TRIGGER IS EXTERNAL (since 2026-12-15): cron-job.org calls this
+  # workflow's workflow_dispatch every day at 04:00 Europe/Prague, with a
+  # fine-grained token that holds Actions: write on this repo and nothing else.
+  # workflow_dispatch starts immediately; GitHub's own schedule had drifted
+  # from ~5 hours late in September to 10–16 hours by December, so content
+  # reached the site about a day late. The token lives only at cron-job.org,
+  # never here.
+  #
+  # The schedule below stays as the fallback, for when the token expires or
+  # the service is down. When both fire, the late one finds nothing new and
+  # commits nothing, and the concurrency group keeps them from overlapping.
+  #
   # Once a night, not every six hours (owner's call 2026-09-08: clips do not
   # need to be up seconds after a stream). Streams end around 23:00 Prague, so
   # this is aimed at "done by breakfast".
@@ -18,9 +30,9 @@ on:
   #   02:00 UTC -> 04:00 Prague summer, 03:00 winter   <- too early in winter
   #   03:00 UTC -> 05:00 Prague summer, 04:00 winter   <- earliest that clears 4am
   #
-  # Only nominal, mind: GitHub runs these one to four hours late in practice —
-  # measured over ten nights on this repo, not assumed — so it actually lands
-  # mid-morning. That is fine; nothing here is time-critical, and aiming at
+  # Only nominal, mind: GitHub ran these one to four hours late at first —
+  # measured over ten nights on this repo, not assumed — and by December 10 to
+  # 16 hours late, which is why the external trigger above exists. That is fine; nothing here is time-critical, and aiming at
   # the 07:00 originally suggested would have drifted past midday.
   #
   # Belt and braces anyway: a stream caught mid-flight is skipped by

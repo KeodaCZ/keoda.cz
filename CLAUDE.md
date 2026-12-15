@@ -17,6 +17,7 @@ Decided. Do not propose changes without asking.
 | `donate.keoda.cz` | Fourthwall | donations (not set up yet) |
 | `shop.keoda.cz` | Fourthwall | merch (undecided) |
 | — | Vedos | registrar + DNS + mailhosting |
+| — | cron-job.org | daily 04:00 trigger for the content fetch (see `.claude/rules/data-fetching.md`) |
 
 Registrar, host, and mail are deliberately separate. Swapping any one is a DNS
 edit, not a migration.
@@ -156,7 +157,7 @@ Twitch login, user accounts, points/leaderboards, polls, predictions, giveaways.
 All need auth + a database.
 
 **Live status**: no build-time badge, ever. Actions cron cannot do it — delays
-measured on this repo run **one to four hours**, so a "live now" badge would be
+measured on this repo run **one to four hours**, later growing past ten, so a "live now" badge would be
 wrong most of the time it mattered — and a real one would need a Worker. What
 exists instead is a client-side check in `TwitchEmbed.astro`, described below:
 player when live, one-line strip when offline. Nothing else on the site may
