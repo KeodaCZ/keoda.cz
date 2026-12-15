@@ -301,8 +301,10 @@ add things manually, so automation must be the only path in.
 Not an event calendar. Two files:
 
 **`schedule.json`** — the recurring pattern, edited essentially never:
-Mon, Wed, Fri, Sat, Sun, from ~18:30 to ~23:00. The site generates the next
-2–3 weeks from this pattern.
+every day except Thursday, from ~19:00 to ~23:00 (owner's call 2026-12-15;
+it was Mon, Wed, Fri, Sat, Sun from 18:30 before). The site generates the next
+2–3 weeks from this pattern. The CMS's `description` and the `start` hint in
+`public/admin/config.yml` both restate it — change them with it.
 
 A day is **either a bare time or `{ start, game }`** (the object form added
 2026-09-14 so Monday could read "Co-Op s Terousch" at 19:00 instead of the

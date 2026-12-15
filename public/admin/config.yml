@@ -35,7 +35,7 @@ collections:
         label: Výjimky v rozvrhu
         file: data/exceptions.json
         description: >-
-          Pravidelný rozvrh (Po, St, Pá, So, Ne od 18:30) je natvrdo v repu a
+          Pravidelný rozvrh (každý den kromě čtvrtka od 19:00) je natvrdo v repu a
           tady se needituje. Sem se píšou jen odchylky od něj: zrušený stream,
           jiný čas, bonus ve volný den, nebo jen doplnění hry a poznámky.
           Prázdný seznam je normální stav. Minulá data se přestanou zobrazovat
@@ -77,7 +77,7 @@ collections:
                 label: Začátek
                 widget: string
                 required: false
-                hint: 'Formát 20:00. Prázdné = pravidelný čas 18:30.'
+                hint: 'Formát 20:00. Prázdné = pravidelný čas 19:00.'
                 pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Zadej čas ve formátu 20:00']
 
               - name: timeUnknown
