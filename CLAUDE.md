@@ -1015,12 +1015,13 @@ Must stay as-is:
 - Settings → Pages → Enforce HTTPS
 
 DNS at WEDOS (the owner spells it Vedos). **Measured 2026-09-11, and it is not
-what this file used to say** — the two hostnames take different paths:
+what this file used to say.** Both hostnames now go through WEDOS (`www` since
+2026-12-15, see below):
 
 | hostname | resolves to | what it does |
 | --- | --- | --- |
 | `keoda.cz` | `185.8.237.5`, `.6` | **WEDOS Global CDN → GitHub Pages** |
-| `www.keoda.cz` | CNAME `keodacz.github.io` | GitHub **301 → the apex** |
+| `www.keoda.cz` | CNAME `keoda.cz` | WEDOS → GitHub **301 → the apex** |
 
 So the apex is **proxied through WEDOS**, not pointed at GitHub's own
 185.199.108–111.153 as this file claimed from its very first commit — that line
@@ -1033,7 +1034,28 @@ the domain, saved those four IPs as the *origin* ("Naskenované DNS záznamy …
 uložíme jako cílové adresy WEDOS Global" — the panel still lists exactly
 185.199.108–111.153), and replaced the public A records with WEDOS's own proxy
 addresses. It left the `www` CNAME alone, which is why the two hostnames
-differ. Nothing was misconfigured; the change was WEDOS's, on activation.
+differed. Nothing was misconfigured; the change was WEDOS's, on activation.
+
+**That split broke `www` on 2026-11-25, and nothing on the site showed it.**
+GitHub's Let's Encrypt certificate covers `keoda.cz` and `www.keoda.cz` in
+one, and renewing it needs an HTTP challenge on the apex — which WEDOS answers
+itself, with a 404. The Pages API reported `https_certificate.state:
+bad_authz`, the certificate expired, and `https://www.keoda.cz` showed a
+browser security error for three weeks while the apex, on WEDOS's own
+certificate, looked perfectly healthy. Found by an audit, not by a visitor.
+
+Fix (owner, 2026-12-15): the `www` CNAME now points at `keoda.cz`, so it
+follows the apex through WEDOS. WEDOS already held a wildcard certificate
+(`*.keoda.cz`, renewed by WEDOS) and forwards the request to GitHub, which
+still answers `301 → https://keoda.cz/…` with the path kept — verified on both
+proxy IPs before the change was made. A CNAME to the apex rather than WEDOS's
+IPs, so it follows the proxy if those addresses ever change.
+
+Consequence: **GitHub's own certificate will keep failing to renew, and that is
+fine** — no visitor reaches GitHub's TLS any more, and WEDOS evidently does not
+validate the origin certificate (the apex kept working after GitHub's
+expired). Settings → Pages may show a certificate or DNS warning; leave the
+custom domain set anyway. Never point `www` back at `keodacz.github.io`.
 
 **Decision 2026-09-11: keep it, accept the delay, and do not pay to fix it.**
 
@@ -1059,9 +1081,8 @@ Disabling protection to make publishing instant is the only real alternative,
 and it trades DDoS cover for a delay that mostly inconveniences the owner
 checking his own site — new visitors hold no stale copy.
 
-**`www` is not a way round the proxy.** It reaches GitHub directly but answers
-`301 → https://keoda.cz/…`, so the page itself still comes through WEDOS. A
-query string is the only reliable bypass.
+**`www` is not a way round the proxy** — it goes through WEDOS too and ends in
+a 301 to the apex. A query string is the only reliable bypass.
 
 WEDOS terminates TLS itself (Let's Encrypt, `CN=keoda.cz`) and rewrites
 response headers, so it is a full HTTP reverse proxy, not a DNS-level
@@ -1106,8 +1127,8 @@ cannot be overridden", and that was wrong.** GitHub Pages alone sends only
 Global CDN**, which the apex domain is proxied through (see DNS above). So
 there *is* a lever — a purge or a shorter TTL in the WEDOS panel — and it
 belongs to the owner, not to this repo. (`www.keoda.cz` is **not** a way round
-it: GitHub answers that host with a 301 to the apex, so the page still comes
-through WEDOS. A query string remains the only reliable bypass.)
+it: it is proxied too and redirects to the apex. A query string remains the
+only reliable bypass.)
 
 The build and deploy were correct throughout; none of this was ever a bug here.
 
