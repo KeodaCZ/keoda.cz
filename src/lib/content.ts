@@ -9,7 +9,7 @@
 import youtube from '../../data/youtube.json';
 import hiddenData from '../../data/hidden.json';
 import featuredData from '../../data/featured.json';
-import { cleanTitle, curate, youtubeShortUrl, type MediaItem } from './content-core';
+import { cleanTitle, curate, titleTags, youtubeShortUrl, type MediaItem } from './content-core';
 
 export type { MediaItem };
 
@@ -72,6 +72,7 @@ const fromYoutube = (record: YoutubeRecord) => ({
   // says, and this module is the view over it. Changing the rule then needs no
   // re-fetch and throws nothing away — same split as clip labels.
   title: cleanTitle(record.title),
+  ...(titleTags(record.title).length ? { tags: titleTags(record.title) } : {}),
   thumb: record.thumb,
   duration: record.duration,
   date: record.publishedAt,
@@ -172,5 +173,6 @@ export function shortCard(short: Short) {
     duration: short.duration,
     portrait: true,
     fit: short.portrait ? ('cover' as const) : ('contain' as const),
+    keywords: short.tags,
   };
 }

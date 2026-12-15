@@ -8,6 +8,7 @@
  */
 import {
   cleanTitle,
+  titleTags,
   curate,
   formatDate,
   formatDuration,
@@ -154,6 +155,24 @@ check(
   cleanTitle('🔴 Po delší době Skyrim | Kde jsem skončil? Nevím 🔴 !dc !ig !clip'),
   'Po delší době Skyrim | Kde jsem skončil? Nevím',
 );
+
+// Shorts' hashtag tails — real titles again.
+check(
+  'a trailing run of hashtags goes',
+  cleanTitle('Kvůli téhle hry jsem se začal bát toolbox #deadbydaylight #dbd #killer'),
+  'Kvůli téhle hry jsem se začal bát toolbox',
+);
+check('hashtags glued to an emoji', cleanTitle('Když chat myslí na tvůj pohyb ale tobě se prostě nechce 😂😂😂#twitch #gaming'), 'Když chat myslí na tvůj pohyb ale tobě se prostě nechce 😂😂😂');
+check('a separator before the hashtags goes too', cleanTitle('Mid mástři v akci | #keodacz #Twitch #gaming #counterstrike'), 'Mid mástři v akci');
+check('the sign-off goes whole', cleanTitle('Další dynamit ahhhhh | #keodacz v #Twitch'), 'Další dynamit ahhhhh');
+check('the sign-off without a hash', cleanTitle('On ho fakt trefil :D  | keodacz v #Twitch'), 'On ho fakt trefil :D');
+check('digits inside a hashtag', cleanTitle('Spolíháme na te... Tak nic #twitch #gaming #farlight84'), 'Spolíháme na te... Tak nic');
+check('a time before the hashtag survives', cleanTitle('Trénuji na Viking Wars které se konají v pátek 10.10. v 19:00 #vikingwars'), 'Trénuji na Viking Wars které se konají v pátek 10.10. v 19:00');
+check('an episode number is not a hashtag', cleanTitle('ZÁZNAM 11.7.2023 | Boozer ztratil ruku | Days Gone #4'), 'ZÁZNAM 11.7.2023 | Boozer ztratil ruku | Days Gone #4');
+check('a hashtag inside the sentence stays', cleanTitle('🔴 #Arkerovr je "zajímavá" hra ale jdeme na DbD 🔴 !dc !ig !ttv'), '#Arkerovr je "zajímavá" hra ale jdeme na DbD');
+check('a title of only hashtags falls back', cleanTitle('#twitch #gaming'), '#twitch #gaming');
+check('titleTags keeps them for search', titleTags('Sniper montage #cz #valorant #montage #sniper').join(' '), 'cz valorant montage sniper');
+check('titleTags skips episode numbers', titleTags('Days Gone #10 Trochu valorantu').length, 0);
 
 // Never leave a row with no title at all.
 check('a title that is only furniture falls back', cleanTitle('🔴 !dc !ig !clip'), '🔴 !dc !ig !clip');

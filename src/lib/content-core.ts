@@ -10,6 +10,8 @@ export interface MediaItem {
   duration: number;
   /** ISO timestamp. YouTube items call it publishedAt, clips createdAt. */
   date: string;
+  /** Hashtags cleanTitle took off the title, kept so search still finds them. */
+  tags?: string[];
 }
 
 /**
@@ -118,7 +120,24 @@ export function groupByMonth<T extends { date: string }>(
  *   - `!word` only as a standalone token, so "to bylo těsný!" survives
  *   - 🔴 only, because that is his live marker; 😭 or 👀 are his own voice
  *   - if stripping would leave nothing, the original stands
+ *
+ * Shorts carry the YouTube equivalent: a tail of hashtags for the algorithm —
+ * "Kvůli téhle hry jsem se začal bát toolbox #deadbydaylight #dbd #killer",
+ * on 44 of 97 in December 2026. Same treatment (owner's call 2026-12-15),
+ * same narrowness:
+ *
+ *   - only a **trailing run** of hashtags goes; one inside the sentence is
+ *     part of it ("🔴 #Arkerovr je zajímavá hra") and stays
+ *   - a hashtag needs a letter, so "Days Gone #10" keeps its episode number
+ *   - "keodacz v #Twitch" at the end is his old sign-off and goes as a whole
+ *
+ * What the hashtags said is not thrown away: `titleTags` keeps it for the
+ * archive search, which is often the only place a Short names its game.
  */
+const HASHTAG = String.raw`#[\p{L}\p{N}_]*\p{L}[\p{L}\p{N}_]*`;
+const TRAILING_HASHTAGS = new RegExp(String.raw`(?:\s*${HASHTAG})+\s*$`, 'u');
+const SIGN_OFF = /#?keodacz\s+v\s+#twitch\s*$/iu;
+
 export function cleanTitle(title: string | undefined): string {
   const original = (title ?? '').trim();
   if (!original) return '';
@@ -127,12 +146,20 @@ export function cleanTitle(title: string | undefined): string {
     .replace(/(^|\s)![\p{L}]{2,}\b/gu, ' ')
     .replaceAll('🔴', ' ')
     .replace(/\s+/g, ' ')
+    .trim()
+    .replace(SIGN_OFF, '')
+    .replace(TRAILING_HASHTAGS, '')
     // A separator left dangling once what followed it is gone.
     .replace(/[\s|·—–-]+$/u, '')
     .replace(/^[\s|·—–-]+/u, '')
     .trim();
 
   return stripped.length > 0 ? stripped : original;
+}
+
+/** Every hashtag in a title, without the `#` — search keywords, see cleanTitle. */
+export function titleTags(title: string | undefined): string[] {
+  return [...(title ?? '').matchAll(new RegExp(HASHTAG, 'gu'))].map((m) => m[0].slice(1));
 }
 
 export const youtubeUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;

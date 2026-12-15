@@ -47,6 +47,8 @@ interface Props {
   views?: number;
   /** Which results grid this card belongs to on a mixed page — see /videa. */
   kind?: string;
+  /** Extra search words not shown on the card — a Short's stripped hashtags. */
+  keywords?: string[];
 }
 
 const {
@@ -65,6 +67,7 @@ const {
   eager = false,
   views,
   kind,
+  keywords = [],
 } = Astro.props;
 
 const length = duration ? formatDuration(duration) : '';
@@ -77,7 +80,7 @@ const length = duration ? formatDuration(duration) : '';
  * stripping diacritics off 471 titles on every keystroke would be work the
  * visitor pays for, and the answer never changes.
  */
-const searchText = searchKey([title, meta].filter(Boolean).join(' '));
+const searchText = searchKey([title, meta, ...keywords].filter(Boolean).join(' '));
 ---
 <article
   class:list={['media', { portrait, featured }, `fit-${fit}`]}

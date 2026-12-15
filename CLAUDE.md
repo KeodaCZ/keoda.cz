@@ -781,6 +781,16 @@ standalone `!word` tokens and 🔴 only, keeps his other emoji, and falls back t
 the original if stripping would leave nothing. Run over the real archive: 0
 emptied, and the five biggest reductions all correct.
 
+**Shorts lose their trailing hashtags too** (owner's call 2026-12-15): 44 of
+97 ended in `#deadbydaylight #dbd #killer` and the like, plus an old
+`keodacz v #Twitch` sign-off. Only a trailing run goes — a hashtag inside the
+sentence is part of it — and a hashtag needs a letter, so `Days Gone #10`
+keeps its episode number. Checked on the real data: all 44 Shorts cleaned
+correctly, zero streams or videos changed. The tags are **kept for search**
+(`titleTags` → `MediaCard`'s `keywords`), because for a Short they are often
+the only place the game is named — `?q=valorant` on `/videa` still finds
+"Sniper montage".
+
 **Thumbnails — measured, not guessed:**
 
 | | |
