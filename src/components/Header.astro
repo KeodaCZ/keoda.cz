@@ -1,6 +1,6 @@
 ---
 ---
-<header>
+<header data-on-gradient>
   <div class="container inner">
     <a class="logo" href="/">KEODACZ</a>
     {/* Three siblings rather than a nested wrapper, so the nav can take a row
@@ -19,6 +19,18 @@
 <style>
   header {
     border-bottom: 1px solid var(--card-edge);
+  }
+  /* Sticky at every width (owner's call 2026-12-15). Tried wide screens only
+     first, because on a phone the nav wraps under the logo — 95px, or 126px
+     below ~400px where it takes two rows — and together with a month heading
+     on /streamy that holds a fair share of the screen for good. He saw it and
+     wanted it on the phone too. Its background is the page gradient at its
+     position (`data-on-gradient`, global.css). Above the month headings
+     (z-index 2) and the calendar's add-to-calendar menu (5). */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
   /* Five links plus the logo and the toggle do not fit a phone on one line.
      They wrap rather than hiding behind a hamburger — no JavaScript, nothing

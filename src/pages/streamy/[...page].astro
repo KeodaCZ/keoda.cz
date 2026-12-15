@@ -87,7 +87,7 @@ const oldest = streams.at(-1)?.date.slice(0, 10) ?? '';
       <Fragment slot="server">
         {months.map((month, monthIndex) => (
           <section class="month">
-            <h2>{month.label}</h2>
+            <h2 data-on-gradient>{month.label}</h2>
             <div class="grid">
               {month.items.map((stream, index) => (
                 <MediaCard {...cardProps(stream)} eager={monthIndex === 0 && index < 4} />
@@ -127,10 +127,12 @@ const oldest = streams.at(-1)?.date.slice(0, 10) ?? '';
   }
   .month h2 {
     position: sticky;
-    top: 0;
+    /* Below the sticky header, where there is one (wide screens only). */
+    top: var(--header-h);
     z-index: 2;
-    /* Opaque, or the tiles scroll visibly through the heading. */
-    background: var(--bg-top);
+    /* The background is `data-on-gradient` (global.css): opaque, or the tiles
+       scroll visibly through the heading, but in the gradient's own colour at
+       this height, so a resting heading reads as having none. */
     margin-bottom: 0.9rem;
     padding-block: 0.45rem;
     border-bottom: 1px solid var(--card-edge);
