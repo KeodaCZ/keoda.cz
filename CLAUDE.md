@@ -56,11 +56,25 @@ dev server.
   a cancellation keeping "Nestreamuju", prose headlines dropping the uppercase);
   it is a deliberate second copy, because a file under `public/` cannot import
   from `src/`. The field hints and the collapsed `summary` follow the same
-  order. After changing either side, run
-  `scratchpad/preview-vs-site.mjs` — it lifts `rowText` out of the shipped
+  order. After changing either side, run **`npm run check:admin`**
+  (`scripts/check-admin-preview.mjs`) — it lifts `rowText` out of the shipped
   preview file and compares it against the built calendar for the real
   exceptions, which is the only thing that catches drift, since the preview
-  pane cannot be opened without the owner's token.
+  pane cannot be opened without the owner's token. It builds first, because
+  checking against a stale `dist/` is how you get a confident wrong answer.
+
+  **It can only compare exceptions the calendar still renders**, so once every
+  entry in the file has gone past — the normal state, since they expire by
+  design — there is nothing to compare and it says so rather than reporting
+  zero differences. Add a future-dated entry if you need the real answer.
+  The printed table runs either way.
+
+  This lived in a session scratchpad until 2026-12-15, which meant it existed
+  on one machine and this file pointed every other session at a path that was
+  never in the repo. It reads only `public/admin/preview.js`, `data/
+  exceptions.json` and the build output, so unlike the favicon and share-card
+  generators it runs fine from a clean clone — there was never a reason for it
+  to live outside.
 
   **The CMS version is pinned in `public/admin/index.html` and must stay
   pinned.** It was loaded from `unpkg.com/@sveltia/cms` with no version until
